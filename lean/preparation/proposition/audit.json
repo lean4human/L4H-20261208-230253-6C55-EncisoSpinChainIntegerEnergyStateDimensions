@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Footnote 1 sets aside N=3 and N=4. The separate two-site case on p. 12 has sites −1 and 1, where the polynomial in (42c) vanishes and the generic rank assertion fails for two labels. At n=1 all contents have p=1 and the rank assertions are trivial in the generic length range.",
+      "clause": "ordered-chain-sites",
+      "conclusion": "Universal quantification over the solutions of the two reciprocal terms in (6) selects the source's chain sites.",
+      "definitions": "Fin N shifts the site labels by one. Addition modulo N and the predecessor formula give the cyclic indexing in (6). StrictMono imposes the chamber (10).",
+      "dependencies": "Eqs. (5), (6), (10), §2 pp. 5–6, p. 12, footnote 1, and p. 14 for M=(n−1)/2.",
+      "hypotheses": "All cyclic neighbors are distinct in the stated length range, and strict monotonicity gives nonzero signed denominators.",
+      "nonvacuity": "The log weight in §2 attains its maximum in the ordered chamber and its strictly negative Hessian gives uniqueness, so the site implication has a canonical instance for each N.",
+      "quantifiers": "Every natural N at least five, every local dimension n at least two, every strictly increasing real site solution, and every site in equation (6).",
+      "scope_and_credit": "The four source authors define the chain. N≥5 is the generic nearest-neighbor chain regime used here.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At p=1 only one basis word has the specified content. p=0 is excluded by the sum condition and N≥5.",
+      "clause": "spin-content",
+      "conclusion": "The span is computed within exactly the fixed-content sector from p. 19. Simultaneous permutations preserve those counts.",
+      "definitions": "Complex coefficient functions on Fin N → Fin n are the coordinates in the canonical tensor basis. ν uses zero entries for labels absent from the source's list of positive multiplicities.",
+      "dependencies": "Canonical basis on p. 14 and the definition of spin content immediately above (52) on p. 19.",
+      "hypotheses": "The multiplicity vector has total N, and the target counts p by the cardinality of the support of ν.",
+      "nonvacuity": "For every vector of nonnegative multiplicities summing to N, a word can be made by listing each label the requested number of times.",
+      "quantifiers": "For every label multiplicity vector of total N and every basis word with nonzero coefficient in the input, check the cardinality for every label.",
+      "scope_and_credit": "The source's labels −M through M are relabeled by Fin n, preserving all permutation operations and multiplicities.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The identity permutation reads the original word and evaluates on the original first and second sites. A transposition reads the two exchanged slots.",
+      "clause": "symmetrization",
+      "conclusion": "This is the coefficient expression of the source's total symmetrizer applied to the three coordinate polynomials, followed by evaluation.",
+      "definitions": "If σ sends old sites to new sites, the spin word contributing to t is t composed with σ. Coordinate factors at the first and second old sites evaluate at ξ on their images under σ. The prefactor is the inverse of N! in ℂ.",
+      "dependencies": "Definition of Λ and equations (35)–(37) on p. 14.",
+      "hypotheses": "The sites are evaluated at ξ, with real coordinates embedded in ℂ. first and second are distinct.",
+      "nonvacuity": "The permutation set contains the identity and the factorial is nonzero in ℂ.",
+      "quantifiers": "For every output word t the sum runs over all site permutations once.",
+      "scope_and_credit": "The simultaneous action and its normalization are those of the original authors' formulas.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For p=1 every input of that content is symmetric and the space has dimension zero.",
+      "clause": "energy-one",
+      "conclusion": "The resulting space is the space from (42b), with the same image as the nonsymmetric-input presentation in (49) after including zero.",
+      "definitions": "The weight z i uses only the site to which the first coordinate is sent. stateSpan forms the complex span of all resulting amplitudes.",
+      "dependencies": "Equations (12), (36), (42b), (49), (53) and (54).",
+      "hypotheses": "Equation (6) or the reflection symmetry yields zero sum of the sites as in (12). A totally symmetric input factors out of the average, so its image is zero.",
+      "nonvacuity": "Every content sector has basis inputs. For p≥2 the distinct coordinates yield nonzero differences on words exchanged between two labels.",
+      "quantifiers": "All inputs of the given content may generate the first space.",
+      "scope_and_credit": "The authors establish the energy-one state construction and its upper bound in (52).",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Both orientations contribute to the coefficient of the same unordered monomial. The Boolean adjacency filter counts each permutation once, matching the polynomial expansion.",
+      "clause": "energy-two",
+      "conclusion": "These are the (42c) images with the condition in (50). A fully symmetric input yields N times the square of the mean coordinate times the input and hence has zero image.",
+      "definitions": "Selecting permutations whose first two images are neighbors sums the coefficients of all cyclic-edge monomials in (35). Symmetric tests invariance under every site permutation. The weight is x₁²+(N−1)x₁x₂ evaluated at the two images.",
+      "dependencies": "Equations (12), (35), (36), (42c), (50), (55)–(57), and Ref. [34], Propositions 3 and 4.",
+      "hypotheses": "The first two sites are distinct. Unordered cycle edges, including the edge joining the last site to the first, each occur exactly once in (35)'s cyclic sum for N≥5.",
+      "nonvacuity": "Every content sector contains its symmetric orbit sum. The worked example in Table 3 has nonzero images for contents with two or three labels.",
+      "quantifiers": "Every input of the fixed content that is symmetric under the first exchange and passes the coefficient-sum condition contributes.",
+      "scope_and_credit": "The original authors calculate the spanning vectors and the source upper bound. Independence of the general evaluated images is beyond that evidence.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At p=1 the two labels exchanged coincide in every basis word. At p=2 the separate identity (48) gives zero. The binomial formula gives zero in both cases.",
+      "clause": "energy-three",
+      "conclusion": "The generated space for p≥3 is the (42d) space. The empty-generator span for p<3 is the same zero subspace as the original image.",
+      "definitions": "The weight is the sum of the cubic weight in (37) and twice the linear weight in (36), as in (42d). For a fixed content the support condition in (51) is equivalent to p≥3.",
+      "dependencies": "Equations (12), (36), (37), (42d), (48), (51) and (58)–(61).",
+      "hypotheses": "The first spin exchange is an involution. At p<3 the original formula has zero image on all antisymmetric inputs by (48), using the mean and squared norm identities for ξ.",
+      "nonvacuity": "For p≥3 choose a word whose first two labels differ and subtract its first exchange. Table 4 supplies examples with nonzero image.",
+      "quantifiers": "Every input of the specified content and with the first exchange acting by −1, for contents with at least three labels.",
+      "scope_and_credit": "The original construction and its general dependency relations give the upper bound and the zero small-content cases.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For p=1 the three right sides are zero. For p=2 the first two right sides are one and the third is zero.",
+      "clause": "dimension-equalities",
+      "conclusion": "The conjunction is equality in every upper bound in (52), exactly Conjecture 1 on p. 24.",
+      "definitions": "Module.finrank ℂ measures the complex dimension of each submodule in the finite-dimensional coefficient space. Each admissible input family is linear where nonempty and its image equals the span used by the target.",
+      "dependencies": "Eq. (52), its derivation on pp. 19–21, and Conjecture 1 below Table 4 on p. 24.",
+      "hypotheses": "The spaces use exactly (42b)–(42d) and their respective input conditions. Positivity of p gives the ordinary value of p−1.",
+      "nonvacuity": "The case N=5 and n=3 contains p=1, 2 and 3 and the explicit states of Tables 2–4.",
+      "quantifiers": "For every allowable chain and every fixed content, all three equations hold simultaneously.",
+      "scope_and_credit": "The authors prove the upper bounds and give finite examples. Conjecture 3 is the additional eigenspace-exhaustion premise of the degeneracy calculation (62)–(64).",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "5c59159e31a18b2ee5bf9fa4e7899fdac4c7705ca06ab8da723891bab5a2f3b0",
+  "repository": "lean4human/L4H-20261208-230253-6C55-EncisoSpinChainIntegerEnergyStateDimensions",
+  "reviewer_operation": "site-review-wtLJa9pBaFkx9Xzea6WoCsvLGT3va3Q9P5LuyKVY-LM",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The three equalities printed directly after Conjecture 1 on p. 24 restate (52) at equality. Equations (35)–(37) and (42b)–(42d) fix the three symmetrization weights, and the admissible inputs and content on pp. 18–19 determine their domains. Each domain, weight and complex dimension is accounted for in the frozen target. The authors show the upper bounds, provide finite examples and explicitly leave the general conjectures for further investigation on p. 25.",
+  "source_digest": "8694112003c032cc2e84ddd63c42b8b83bdfc89016abbb12b6f2b719b5b21165",
+  "target_id": "proposition"
+}
