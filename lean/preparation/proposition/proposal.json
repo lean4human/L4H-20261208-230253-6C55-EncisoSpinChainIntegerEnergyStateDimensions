@@ -1,0 +1,114 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $N\\ge 5$ be the number of sites and $n=2M+1\\ge 2$ the number of spin labels. Take the increasing real solution $\\xi_1<\\cdots<\\xi_N$ of (6) with cyclic indices $\\xi_0=\\xi_N$ and $\\xi_{N+1}=\\xi_1$.",
+      "id": "ordered-chain-sites",
+      "lean_fragment": "∀ (N n : ℕ) (hN : 5 ≤ N), 2 ≤ n → ∀ (ξ : Fin N → ℝ), Sites ξ →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The multiplicities $\\nu$ sum to $N$ and the spin content fixes the multiplicity of each label in every basis word occurring in $v$.",
+      "id": "spin-content",
+      "lean_fragment": "def EncisoSpinChain.HasContent {N n : ℕ} (ν : Fin n → ℕ) (v : SpinState N n) : Prop :=\n  ∀ t, v t ≠ 0 → ∀ a, (Finset.univ.filter fun i => t i = a).card = ν a",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Write $\\Lambda$ for the average over simultaneous permutations of coordinates and spins.",
+      "id": "symmetrization",
+      "lean_fragment": "∑ σ : Equiv.Perm (Fin N), weight (σ first) (σ second) * v (t ∘ σ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "applying $\\Lambda$ to $x_1v$",
+      "id": "energy-one",
+      "lean_fragment": "let states1 := stateSpan first second ν (fun _ => True) (fun i _ => z i)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For the second map, $v$ is symmetric under exchange of the first two spins and lies in $\\Sigma'$ from (35).",
+      "id": "energy-two",
+      "lean_fragment": "(fun v => (∀ t, v (t ∘ swap) = v t) ∧ Symmetric (edgeCoefficientSum first second v))\n        (fun i j => z i ^ 2 + (N - 1 : ℕ) * z i * z j)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For the third map, $v$ is antisymmetric under that exchange and $p\\ge 3$.",
+      "id": "energy-three",
+      "lean_fragment": "(fun v => 3 ≤ p ∧ ∀ t, v (t ∘ swap) = -v t)\n        (fun i j => z i * z j * (z i - z j) + 2 * z i)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "d_1(\\nu)=p-1,\\qquad d_2(\\nu)=p-1,\\qquad d_3(\\nu)=\\binom{p-1}{2}",
+      "id": "dimension-equalities",
+      "lean_fragment": "Module.finrank ℂ states1 = p - 1 ∧\n      Module.finrank ℂ states2 = p - 1 ∧\n      Module.finrank ℂ states3 = (p - 1).choose 2",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-b38192c3fa373ca0d55cc61e1de7827478c7dc1c",
+  "reading": {
+    "en": {
+      "contribution": "For every generic chain length and each content with p occupied spin labels, the frozen proposition asks whether the three constructed spaces have dimensions p−1, p−1, and (p−1 choose 2).",
+      "credit": "A. Enciso, F. Finkel, A. González-López and M. A. Rodríguez, arXiv:0704.3046v1, 23 April 2007, §3.1, Conjecture 1 after Table 4, p. 24. Eqs. (42b)–(42d) construct the states and (52) gives the upper bounds. Tables 2–4 list the generators in the N=5, M=1 example.",
+      "motivation": "The authors construct integer-energy eigenstates of a nearest-neighbor spin chain using a modified freezing argument. They ask whether the upper bounds for the dimensions of the constructed spaces are attained in each spin-content sector.",
+      "statement": "For every spin content of the nearest-neighbor chain in (5), let $p$ be the number of spin labels present. For $k\\in\\{1,2,3\\}$, let $d_k(\\nu)$ be the complex dimension of the span of the states $\\varphi_k(v)$ constructed in (42b)–(42d) from inputs $v$ of that spin content. Is it always true that\n$$\nd_1(\\nu)=p-1,\\qquad d_2(\\nu)=p-1,\\qquad d_3(\\nu)=\\binom{p-1}{2}\\,?\n$$",
+      "title": "Dimensions of the constructed integer-energy states of the Enciso–Finkel–González-López–Rodríguez spin chain (Conjecture 1)"
+    },
+    "zh": {
+      "contribution": "冻结命题对每个适用链长和每种自旋组分，询问三个构造空间的复维数是否分别等于 p−1、p−1 和从 p−1 中选 2 的二项式系数，其中 p 是出现的标签数。",
+      "credit": "A. Enciso、F. Finkel、A. González-López 和 M. A. Rodríguez，2007 年 4 月 23 日发布的 arXiv:0704.3046v1，第 24 页 §3.1 表 4 下的猜想 1。式 (42b)–(42d) 给出态的构造，式 (52) 给出维数上界。表 2–4 列出 N=5、M=1 示例的生成态。",
+      "motivation": "原作者改造冻结技巧，构造最近邻自旋链上的整数能量态，并询问固定自旋组分的三个构造空间是否都达到维数上界。",
+      "statement": "对式 (5) 的最近邻自旋链，任取一种自旋组分，令 $p$ 为出现的自旋标签数。对 $k\\in\\{1,2,3\\}$，令 $d_k(\\nu)$ 为式 (42b)–(42d) 从该组分的输入态 $v$ 构造出的 $\\varphi_k(v)$ 所张成空间的复维数。下列等式是否总成立？\n$$\nd_1(\\nu)=p-1,\\qquad d_2(\\nu)=p-1,\\qquad d_3(\\nu)=\\binom{p-1}{2}\\,?\n$$",
+      "title": "Enciso–Finkel–González-López–Rodríguez 自旋链显式构造的整数能量态的维数（猜想 1）"
+    }
+  },
+  "repository": "lean4human/L4H-20261208-230253-6C55-EncisoSpinChainIntegerEnergyStateDimensions",
+  "review_scope": {
+    "boundary_cases": "The generic length starts at N=5. The values p=1 and p=2 give the zero and low-rank content cases expressly treated by the formulas.",
+    "correspondence": {
+      "conclusion": "The complex dimensions of the constructed spaces at energies 1, 2 and 3 equal p−1, p−1 and (p−1 choose 2).",
+      "correspondence": "The frozen README, bilingual publication and formal target use the same three polynomials and input restrictions. The production target matches the submitted source byte for byte.",
+      "definitions": "Eqs. (6), (10), (35)–(37), (42b)–(42d), (49)–(52) specify the sites, spin-content sectors, admissible inputs and three evaluated symmetrizations.",
+      "hypotheses": "N≥5, n≥2, the real ordered cyclic site equations, and every multiplicity vector with total N.",
+      "reviewer": "site-review-wtLJa9pBaFkx9Xzea6WoCsvLGT3va3Q9P5LuyKVY-LM",
+      "scope": "This is the full conjunction in the source's generic chain regime. The separate questions concern the integer spectrum, the order of named energies and the exhaustion of whole eigenspaces.",
+      "source_statement": "The inequalities (52) are always equalities. This is Conjecture 1 in §3.1 on p. 24 after Table 4 of arXiv:0704.3046v1."
+    },
+    "dependencies": "ArXiv v1, equations (6), (10), (12), (35)–(37), (42), (48)–(61), and Tables 2–4. Frozen Lean elaborated independently under Lean 4.35.0 and Mathlib 56a005855ea17e0b0958f73ec801ae140b0a1679.",
+    "domains": "Natural site and spin-label counts, increasing real sites, complex amplitudes on a finite tensor basis, and every nonnegative multiplicity vector of total N.",
+    "nonvacuity": "Section 2 gives the canonical site configuration for every eligible length. Every permitted content is realized by a tensor basis word.",
+    "preparer": "site-publication-b38192c3fa373ca0d55cc61e1de7827478c7dc1c",
+    "reviewer": "site-review-wtLJa9pBaFkx9Xzea6WoCsvLGT3va3Q9P5LuyKVY-LM",
+    "source_sha256": "8694112003c032cc2e84ddd63c42b8b83bdfc89016abbb12b6f2b719b5b21165",
+    "target_digest": "68106e249324e07a334d293231b45c7cb0dc60dd5f068066d1472df4036d6d12"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "A. Enciso",
+      "F. Finkel",
+      "A. González-López",
+      "M. A. Rodríguez"
+    ],
+    "locator": "§3.1, “Example”, p. 24, conjecture 1 after Table 4. Equation (52) is on p. 19.",
+    "path": "README.md",
+    "prior_credit": "The authors construct the three families in (42b)–(42d) and prove the upper bounds in (52) via (53)–(61), using Propositions 3 and 4 of their Ref. [34] for energy 2. They establish equality for the worked example with N = 5 and M = 1, report the same findings with N = 6 and M = 3/2, and give numerical evidence on integer-level multiplicities for several pairs (N,n) with n^N at most 6561.",
+    "revision": "b38192c3fa373ca0d55cc61e1de7827478c7dc1c",
+    "sha256": "8694112003c032cc2e84ddd63c42b8b83bdfc89016abbb12b6f2b719b5b21165"
+  },
+  "source_digest": "8694112003c032cc2e84ddd63c42b8b83bdfc89016abbb12b6f2b719b5b21165",
+  "sources": {
+    "README.md": {
+      "sha256": "8694112003c032cc2e84ddd63c42b8b83bdfc89016abbb12b6f2b719b5b21165"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Basic.Complex.Basic\nimport Mathlib.Data.Nat.Choose.Basic\nimport Mathlib.GroupTheory.Perm.Fin\nimport Mathlib.LinearAlgebra.FiniteDimensional.Basic\n\n/-!\nEnciso, Finkel, González-López and Rodríguez, arXiv:0704.3046v1,\nConjecture 1 on p. 24. The three equalities refer to the constructed states.\n-/\n\nopen scoped BigOperators\n\nabbrev EncisoSpinChain.SpinWord (N n : ℕ) := Fin N → Fin n\n\nopen EncisoSpinChain\n\nabbrev EncisoSpinChain.SpinState (N n : ℕ) := SpinWord N n → ℂ\n\ndef EncisoSpinChain.nextSite {N : ℕ} (i : Fin N) : Fin N :=\n  ⟨(i.val + 1) % N, Nat.mod_lt _ (Nat.zero_lt_of_lt i.isLt)⟩\n\ndef EncisoSpinChain.prevSite {N : ℕ} (i : Fin N) : Fin N :=\n  ⟨(i.val + N - 1) % N, Nat.mod_lt _ (Nat.zero_lt_of_lt i.isLt)⟩\n\n/-- The ordered chain sites of (6) and (10). -/\ndef EncisoSpinChain.Sites {N : ℕ} (ξ : Fin N → ℝ) : Prop :=\n  StrictMono ξ ∧ ∀ i, ξ i = (ξ i - ξ (prevSite i))⁻¹ + (ξ i - ξ (nextSite i))⁻¹\n\n/-- Every basis word in the support has the prescribed multiplicities. -/\ndef EncisoSpinChain.HasContent {N n : ℕ} (ν : Fin n → ℕ) (v : SpinState N n) : Prop :=\n  ∀ t, v t ≠ 0 → ∀ a, (Finset.univ.filter fun i => t i = a).card = ν a\n\n/-- Total symmetrization of a scalar function of the first two coordinates\ntimes a spin state. In the summand, `σ` sends old sites to new sites. -/\nnoncomputable def EncisoSpinChain.symmetrize {N n : ℕ} (first second : Fin N)\n    (weight : Fin N → Fin N → ℂ) (v : SpinState N n) : SpinState N n := by\n  classical\n  exact fun t => (N.factorial : ℂ)⁻¹ *\n    ∑ σ : Equiv.Perm (Fin N), weight (σ first) (σ second) * v (t ∘ σ)\n\n/-- The test for Σ′ in (35). The cyclic edge sum of the coefficients of\n`x i * x j` is obtained by keeping exactly the cyclic neighboring pairs. -/\nnoncomputable def EncisoSpinChain.edgeCoefficientSum {N n : ℕ} (first second : Fin N)\n    (v : SpinState N n) : SpinState N n :=\n  symmetrize first second\n    (fun i j => if nextSite i = j ∨ nextSite j = i then 1 else 0) v\n\ndef EncisoSpinChain.Symmetric {N n : ℕ} (v : SpinState N n) : Prop :=\n  ∀ (σ : Equiv.Perm (Fin N)) t, v (t ∘ σ) = v t\n\n/-- The span of the outputs for one input content and the given input conditions. -/\nnoncomputable def EncisoSpinChain.stateSpan {N n : ℕ} (first second : Fin N) (ν : Fin n → ℕ)\n    (admissible : SpinState N n → Prop) (weight : Fin N → Fin N → ℂ) :\n    Submodule ℂ (SpinState N n) :=\n  Submodule.span ℂ {w | ∃ v, HasContent ν v ∧ admissible v ∧\n    w = symmetrize first second weight v}\n\n/-- Equality in all three bounds (52) for every spin content. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (N n : ℕ) (hN : 5 ≤ N), 2 ≤ n → ∀ (ξ : Fin N → ℝ), Sites ξ →\n    ∀ (ν : Fin n → ℕ), (∑ a, ν a) = N →\n      let first : Fin N := ⟨0, by omega⟩\n      let second : Fin N := ⟨1, by omega⟩\n      let swap := Equiv.swap first second\n      let p := (Finset.univ.filter fun a => ν a ≠ 0).card\n      let z : Fin N → ℂ := fun i => ξ i\n      let states1 := stateSpan first second ν (fun _ => True) (fun i _ => z i)\n      let states2 := stateSpan first second ν\n        (fun v => (∀ t, v (t ∘ swap) = v t) ∧ Symmetric (edgeCoefficientSum first second v))\n        (fun i j => z i ^ 2 + (N - 1 : ℕ) * z i * z j)\n      let states3 := stateSpan first second ν\n        (fun v => 3 ≤ p ∧ ∀ t, v (t ∘ swap) = -v t)\n        (fun i j => z i * z j * (z i - z j) + 2 * z i)\n      Module.finrank ℂ states1 = p - 1 ∧\n      Module.finrank ℂ states2 = p - 1 ∧\n      Module.finrank ℂ states3 = (p - 1).choose 2\n",
+    "state": "preparing",
+    "target_digest": "68106e249324e07a334d293231b45c7cb0dc60dd5f068066d1472df4036d6d12"
+  },
+  "target_id": "proposition"
+}
