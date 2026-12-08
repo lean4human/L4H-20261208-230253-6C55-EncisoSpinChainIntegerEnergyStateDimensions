@@ -24,6 +24,30 @@
           "value": "这三个公式若成立，就能仅凭自旋标签的种数，算出每种自旋组分在这三个能量处各能构造多少个线性无关的态。"
         }
       },
+      "review": {
+        "boundary_cases": "The generic length starts at N=5. The values p=1 and p=2 give the zero and low-rank content cases expressly treated by the formulas.",
+        "correspondence": {
+          "conclusion": "The complex dimensions of the constructed spaces at energies 1, 2 and 3 equal p−1, p−1 and (p−1 choose 2).",
+          "correspondence": "The frozen README, bilingual publication and formal target use the same three polynomials and input restrictions. The production target matches the submitted source byte for byte.",
+          "definitions": "Eqs. (6), (10), (35)–(37), (42b)–(42d), (49)–(52) specify the sites, spin-content sectors, admissible inputs and three evaluated symmetrizations.",
+          "hypotheses": "N≥5, n≥2, the real ordered cyclic site equations, and every multiplicity vector with total N.",
+          "reviewer": "site-review-wtLJa9pBaFkx9Xzea6WoCsvLGT3va3Q9P5LuyKVY-LM",
+          "scope": "This is the full conjunction in the source's generic chain regime. The separate questions concern the integer spectrum, the order of named energies and the exhaustion of whole eigenspaces.",
+          "source_statement": "The inequalities (52) are always equalities. This is Conjecture 1 in §3.1 on p. 24 after Table 4 of arXiv:0704.3046v1."
+        },
+        "dependencies": "ArXiv v1, equations (6), (10), (12), (35)–(37), (42), (48)–(61), and Tables 2–4. Frozen Lean elaborated independently under Lean 4.35.0 and Mathlib 56a005855ea17e0b0958f73ec801ae140b0a1679.",
+        "domains": "Natural site and spin-label counts, increasing real sites, complex amplitudes on a finite tensor basis, and every nonnegative multiplicity vector of total N.",
+        "evidence": {
+          "audit_sha256": "c5b81113ef9dded1b33f5f1cffa757713d76a71803d1564169ea716486081929",
+          "owner_pull_request": 1,
+          "proposal_sha256": "5c59159e31a18b2ee5bf9fa4e7899fdac4c7705ca06ab8da723891bab5a2f3b0"
+        },
+        "nonvacuity": "Section 2 gives the canonical site configuration for every eligible length. Every permitted content is realized by a tensor basis word.",
+        "preparer": "site-publication-b38192c3fa373ca0d55cc61e1de7827478c7dc1c",
+        "reviewer": "site-review-wtLJa9pBaFkx9Xzea6WoCsvLGT3va3Q9P5LuyKVY-LM",
+        "source_sha256": "8694112003c032cc2e84ddd63c42b8b83bdfc89016abbb12b6f2b719b5b21165",
+        "target_digest": "68106e249324e07a334d293231b45c7cb0dc60dd5f068066d1472df4036d6d12"
+      },
       "source": {
         "authors": [
           "A. Enciso",
@@ -37,7 +61,7 @@
         "revision": "b38192c3fa373ca0d55cc61e1de7827478c7dc1c",
         "sha256": "8694112003c032cc2e84ddd63c42b8b83bdfc89016abbb12b6f2b719b5b21165"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "68106e249324e07a334d293231b45c7cb0dc60dd5f068066d1472df4036d6d12"
     }
   }
