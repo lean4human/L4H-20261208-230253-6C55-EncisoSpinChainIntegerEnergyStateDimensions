@@ -9,5 +9,36 @@
   "harness_revision": "37a30f9844354f84a03ea53e59afca8da5f730cf",
   "repository": "lean4human/L4H-20261208-230253-6C55-EncisoSpinChainIntegerEnergyStateDimensions",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For every spin content of the nearest-neighbor chain in (5), let $p$ be the number of spin labels present. For $k\\in\\{1,2,3\\}$, let $d_k(\\nu)$ be the complex dimension of the span of the states $\\varphi_k(v)$ constructed in (42b)–(42d) from inputs $v$ of that spin content. Is it always true that\n$$\nd_1(\\nu)=p-1,\\qquad d_2(\\nu)=p-1,\\qquad d_3(\\nu)=\\binom{p-1}{2}\\,?\n$$",
+          "title": "Dimensions of the constructed integer-energy states of the Enciso–Finkel–González-López–Rodríguez spin chain (Conjecture 1)",
+          "value": "The formulas would give the exact number of independent constructed states at each of the three energies for every spin content, using only the number of distinct labels."
+        },
+        "zh": {
+          "statement": "对式 (5) 的最近邻自旋链，任取一种自旋组分，令 $p$ 为出现的自旋标签数。对 $k\\in\\{1,2,3\\}$，令 $d_k(\\nu)$ 为式 (42b)–(42d) 从该组分的输入态 $v$ 构造出的 $\\varphi_k(v)$ 所张成空间的复维数。下列等式是否总成立？\n$$\nd_1(\\nu)=p-1,\\qquad d_2(\\nu)=p-1,\\qquad d_3(\\nu)=\\binom{p-1}{2}\\,?\n$$",
+          "title": "Enciso–Finkel–González-López–Rodríguez 自旋链显式构造的整数能量态的维数（猜想 1）",
+          "value": "这三个公式若成立，就能仅凭自旋标签的种数，算出每种自旋组分在这三个能量处各能构造多少个线性无关的态。"
+        }
+      },
+      "source": {
+        "authors": [
+          "A. Enciso",
+          "F. Finkel",
+          "A. González-López",
+          "M. A. Rodríguez"
+        ],
+        "locator": "§3.1, “Example”, p. 24, conjecture 1 after Table 4. Equation (52) is on p. 19.",
+        "path": "README.md",
+        "prior_credit": "The authors construct the three families in (42b)–(42d) and prove the upper bounds in (52) via (53)–(61), using Propositions 3 and 4 of their Ref. [34] for energy 2. They establish equality for the worked example with N = 5 and M = 1, report the same findings with N = 6 and M = 3/2, and give numerical evidence on integer-level multiplicities for several pairs (N,n) with n^N at most 6561.",
+        "revision": "b38192c3fa373ca0d55cc61e1de7827478c7dc1c",
+        "sha256": "8694112003c032cc2e84ddd63c42b8b83bdfc89016abbb12b6f2b719b5b21165"
+      },
+      "state": "preparing",
+      "target_digest": "68106e249324e07a334d293231b45c7cb0dc60dd5f068066d1472df4036d6d12"
+    }
+  }
 }
